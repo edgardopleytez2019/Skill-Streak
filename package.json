@@ -1,0 +1,30 @@
+{
+  "name": "skill-streak",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An app that teaches you valuable tech skills in today's landscape.",
+  "main": "index.js",
+  "scripts": {
+    "sync": "cap sync android",
+    "open": "cap open android"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/edgardopleytez2019/Skill-Streak.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/edgardopleytez2019/Skill-Streak/issues"
+  },
+  "homepage": "https://github.com/edgardopleytez2019/Skill-Streak#readme",
+  "dependencies": {
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/core": "^9.1.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.1.1"
+  }
+}

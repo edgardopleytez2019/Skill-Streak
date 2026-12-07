@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Skill Streak</string>
+    <string name="title_activity_main">Skill Streak</string>
+    <string name="package_name">io.github.edgardopleytez2019.skillstreak</string>
+    <string name="custom_url_scheme">io.github.edgardopleytez2019.skillstreak</string>
+</resources>
