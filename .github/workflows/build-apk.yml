@@ -1,10 +1,16 @@
 name: Build APK
 
-# When to run: every push to main, or by hand from the Actions tab
+# When to run: every push to main, every version tag like v1.0.0,
+# or by hand from the Actions tab
 on:
   push:
     branches: [main]
+    tags: ['v*']
   workflow_dispatch:
+
+# Lets the workflow create Releases in your repo
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -31,15 +37,32 @@ jobs:
       # 5. Copy www/ into the Android project
       - run: npx cap sync android
 
-      # 6. Build a debug APK (gradlew may lose its run permission when committed from Windows)
+      # 6. Put your fixed signing key where Gradle looks for it,
+      #    so every new APK installs over the old one
+      - name: Use my fixed debug key
+        run: |
+          mkdir -p ~/.android
+          echo "${{ secrets.DEBUG_KEYSTORE_BASE64 }}" | base64 --decode > ~/.android/debug.keystore
+
+      # 7. Build a debug APK (gradlew may lose its run permission when committed from Windows)
       - name: Build
         working-directory: android
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      # 7. Save the APK so you can download it
+      # 8. Save the APK so you can download it
       - uses: actions/upload-artifact@v6
         with:
           name: skill-streak-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+
+      # 9. Only for version tags (v1.0.0, v1.1.0, ...): publish a GitHub Release
+      #    with the APK attached, so anyone can download it from the Releases page
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk "skill-streak-${GITHUB_REF_NAME}.apk"
+          gh release create "$GITHUB_REF_NAME" "skill-streak-${GITHUB_REF_NAME}.apk" --title "Skill Streak $GITHUB_REF_NAME" --generate-notes
